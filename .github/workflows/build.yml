@@ -14,7 +14,7 @@ jobs:
       - name: Download unrar_ps5.elf
         run: |
           mkdir -p app/src/main/assets
-          curl -L -o app/src/main/assets/unrar_ps5.elf https://github.com/bizkut/unrar-ps5/releases/latest/download/unrar_ps5.elf
+          curl -L -o app/src/main/assets/unrar_ps5.elf https://github.com/lukazugcic-sys/unrar-ps5/releases/download/komesar-1.5.0/unrar_ps5.elf
           ls -l app/src/main/assets/unrar_ps5.elf
 
       - name: Set up JDK 17

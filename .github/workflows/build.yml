@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Download unrar_ps5.elf
+        run: |
+          mkdir -p app/src/main/assets
+          curl -L -o app/src/main/assets/unrar_ps5.elf https://github.com/bizkut/unrar-ps5/releases/latest/download/unrar_ps5.elf
+          ls -l app/src/main/assets/unrar_ps5.elf
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -21,7 +27,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

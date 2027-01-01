@@ -1,17 +1,17 @@
 # PS5 UnRAR Sender
 
-Android app that sends the `unrar_ps5.elf` payload to a jailbroken PS5 on port 9021 (elfldr) and shows send progress.
+Android aplikacija koja šalje `unrar_ps5.elf` payload na jailbreakanu PS5 na port 9021 (elfldr) i prikazuje napredak slanja.
 
-## Usage
-1. Install the APK from GitHub Actions artifacts or releases.
-2. Make sure PS5 has elfldr running and listening on port 9021.
-3. Enter PS5 IP address.
-4. Tap Send. The app sends the bundled ELF and shows progress.
+## Upotreba
+1. Preuzmi APK iz GitHub Actions artefakata (nakon pusha na main).
+2. Na PS5 mora biti pokrenut elfldr koji sluša na portu 9021.
+3. Unesi IP adresu PS5.
+4. Pritisni "Pošalji unrar_ps5.elf". Aplikacija šalje payload i prikazuje napredak.
 
-The payload unpacks RAR/7z archives from `/data/unrar` (or USB) into `/data/homebrew/<TitleID>-app`.
+Payload raspakira RAR/7z arhive iz `/data/unrar` (ili USB) u `/data/homebrew/<TitleID>-app`.
 
 ## Build
-GitHub Actions builds a debug APK on every push to main.
+GitHub Actions automatski preuzima najnoviji `unrar_ps5.elf` iz bizkut/unrar-ps5 i gradi debug APK.
 
 ## Credits
-Payload from https://github.com/bizkut/unrar-ps5
+Payload: https://github.com/bizkut/unrar-ps5

@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun UnrarSenderScreen() {
     var ip by remember { mutableStateOf("192.168.1.100") }
-    var status by remember { mutableStateOf("Spremno") }
+    var status by remember { mutableStateOf("Ready") }
     var progress by remember { mutableStateOf(0f) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -43,25 +43,25 @@ fun UnrarSenderScreen() {
         OutlinedTextField(
             value = ip,
             onValueChange = { ip = it },
-            label = { Text("PS5 IP adresa") }
+            label = { Text("PS5 IP address") }
         )
         Spacer(Modifier.height(16.dp))
         Button(onClick = {
             scope.launch {
-                status = "Šaljem payload..."
+                status = "Sending payload..."
                 progress = 0f
                 try {
                     sendPayload(context, ip) { p ->
                         progress = p
                     }
-                    status = "Payload poslan! UnRAR radi na PS5."
+                    status = "Payload sent! UnRAR is running on the PS5."
                     progress = 1f
                 } catch (e: Exception) {
-                    status = "Greška: ${e.message}"
+                    status = "Error: ${e.message}"
                 }
             }
         }) {
-            Text("Pošalji unrar_ps5.elf")
+            Text("Send unrar_ps5.elf")
         }
         Spacer(Modifier.height(16.dp))
         LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())

@@ -11,7 +11,7 @@ Android aplikacija koja šalje `unrar_ps5.elf` payload na jailbreakanu PS5 na po
 Payload raspakira RAR/7z arhive iz `/data/unrar` (ili USB) u `/data/homebrew/<TitleID>-app`.
 
 ## Build
-GitHub Actions automatski preuzima najnoviji `unrar_ps5.elf` iz bizkut/unrar-ps5 i gradi debug APK.
+GitHub Actions automatski preuzima `unrar_ps5.elf` iz releasea [komesar-1.5.0](https://github.com/lukazugcic-sys/unrar-ps5/releases/tag/komesar-1.5.0) i gradi debug APK.
 
 ## Credits
-Payload: https://github.com/bizkut/unrar-ps5
+Payload: https://github.com/lukazugcic-sys/unrar-ps5 (komesar-1.5.0)
